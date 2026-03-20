@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FREE FIRE MASTER ENCYCLOPEDIA</title>
+    <style>
+        :root {
+            --neon-green: #30ce62;
+            --cyber-purple: #2d005e;
+            --dark-bg: #030303;
+            --card-bg: #0d1b2a;
+            --accent: #3ed4df;
+            --gold: #f1c40f;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--dark-bg);
+            color: white;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- LOGIN OVERLAY --- */
+        #login-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, var(--cyber-purple), #000);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 3000;
+        }
+        .login-box {
+            background: rgba(0,0,0,0.9);
+            padding: 50px; border-radius: 30px;
+            border: 4px solid var(--neon-green);
+            box-shadow: 0 0 50px rgba(0, 255, 136, 0.4);
+            text-align: center;
+        }
+        input {
+            display: block; width: 280px; padding: 15px;
+            margin: 15px 0; border-radius: 12px; border: none;
+            background: #222; color: white; font-size: 16px;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: rgba(0, 0, 0, 0.95);
+            padding: 15px; display: none;
+            justify-content: center; gap: 15px; flex-wrap: wrap;
+            border-bottom: 3px solid var(--neon-green);
+            position: sticky; top: 0; z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        nav a { color: #fff; text-decoration: none; font-weight: bold; cursor: pointer; padding: 10px 15px; border-radius: 10px; transition: 0.3s; }
+        nav a:hover { background: var(--neon-green); color: #000; }
+
+        /* --- NEWS TICKER --- */
+        .news-ticker {
+            background: var(--accent);
+            color: white; padding: 10px 0;
+            font-weight: bold; overflow: hidden;
+            white-space: nowrap; border-bottom: 2px solid gold;
+            display: none;
+        }
+        .ticker-text {
+            display: inline-block;
+            animation: ticker 25s linear infinite;
+        }
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* --- LAYOUT --- */
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; display: none; }
+        .section { display: none; animation: fadeIn 0.5s ease; }
+        .active-section { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- HOME HERO --- */
+        .hero {
+            height: 400px;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://wallpaperaccess.com/full/1192131.jpg');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            border-radius: 25px; margin-bottom: 30px; border: 2px solid var(--neon-green);
+        }
+
+        /* --- CARDS & GRID --- */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px; }
+        .card {
+            background: var(--card-bg); padding: 20px; border-radius: 15px;
+            border-bottom: 4px solid var(--neon-green); text-align: left;
+            transition: 0.3s;
+        }
+        .card:hover { transform: translateY(-10px); background: #1a2a4a; }
+        
+        .type-header { color: var(--accent); border-left: 5px solid var(--accent); padding-left: 15px; margin-top: 40px; text-align: left; }
+        .big-info { background: rgba(255,255,255,0.05); padding: 40px; border-radius: 20px; text-align: left; line-height: 1.8; }
+        .badge { background: var(--accent); font-size: 11px; padding: 3px 8px; border-radius: 5px; float: right; }
+
+        /* --- REDEEM CODE STYLE --- */
+        .redeem-box {
+            background: linear-gradient(45deg, #1e3799, #0984e3);
+            padding: 15px; border-radius: 10px; margin: 10px 0;
+            display: flex; justify-content: space-between; align-items: center;
+            border: 2px dashed gold;
+        }
+        /* የንክኪ ክፍል አጠቃላይ ስታይል */
+#contact {
+    padding: 60px 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* የቅጹ ማጠራቀሚያ (The Container) */
+.contact-container {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.05); /* ቀጭንና ግልጽ ያለ መልክ */
+    border: 1px solid var(--gold, #D4AF37); /* ወርቃማ መስመር */
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    backdrop-filter: blur(10px); /* ከበስተጀርባው ያለውን ነገር እንዲያደበዝዝ */
+}
+
+/* መፃፊያ ቦታዎች (Inputs & Textarea) */
+.contact-container input, 
+.contact-container textarea {
+    width: 100%;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid #444;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    transition: 0.3s all ease;
+    box-sizing: border-box;
+}
+
+/* ተጠቃሚው መፃፍ ሲጀምር የሚኖረው ለውጥ */
+.contact-container input:focus, 
+.contact-container textarea:focus {
+    border-color: var(--gold, #D4AF37);
+    background: rgba(0, 0, 0, 0.5);
+    outline: none;
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+}
+
+/* የላክ ቁልፍ (The Submit Button) */
+.contact-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--gold, #D4AF37);
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ቁልፉ ላይ ማውዝ ሲያርፍ */
+.contact-btn:hover {
+    background: #fff;
+    color: #000;
+    transform: scale(1.03); /* ትንሽ ገፋ እንዲል */
+    box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+}
+
+/* ለሞባይል እንዲመች (Responsive) */
+@media (max-width: 480px) {
+    .contact-container {
+        padding: 20px;
+        margin: 10px;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <div id="login-overlay">
+    <div class="login-box">
+        <h1 style="color: var(--neon-green); font-size: 2.5em;">PRO GAMER ENTRANCE</h1>
+        <input type="text" id="username" placeholder="ENTER USERNAME">
+        <input type="password" id="password" placeholder="ENTER PASSWORD"> 
+        <button style="background:var(--neon-green); width:100%; padding:18px; border-radius:12px; border:none; font-weight:bold; cursor:pointer;" onclick="handleLogin()">GET WEBSITE</button>
+    </div>
+</div>
+    <div id="news-bar" class="news-ticker">
+        <div style="max-width: 400px; margin: auto; font-family: sans-serif;">
+  
+</div>
+        <div class="ticker-text">
+            🔥 አዲስ ገጸ-ባህሪያት ተጨምረዋል! 🔥 | 🏆 FFWS 2026 በቅርቡ ይጀምራል! | 💎 ዕለታዊ ነፃ አልማዝ ለማግኘት ተዘጋጁ! | 🎮 አዲሱ  ካርታ አሁን ክፍት ነው!
+        </div>
+    </div>
+
+    <nav id="main-nav">
+        <a onclick="showSection('home')" >HOME</a>
+        <a onclick="showSection('guns')">WEAPONS</a>
+        <a onclick="showSection('chars')">CHARACTERS</a>
+        <a onclick="showSection('pets')">PETS</a>
+        <a onclick="showSection('redeem')">REDEEM CODES</a>
+        <a onclick="showSection('maps')">MAPS</a>
+        <a onclick="showSection('about')">ABOUT GARENA</a>
+          <a onclick="showSection('contact')" style="color: var(--gold);">CONTACT</a>
+        <a onclick="location.reload()" style="color: var(--accent);">LOGOUT</a>
+    </nav>
+
+    <div id="main-content" class="container">
+
+        <section id="home" class="section active-section">
+            <div class="hero">
+                <h1 style="font-size: 4em; text-shadow: 0 0 20px var(--neon-green); margin:0;">ETHIOPIAN FREEFIRE</h1>
+                <p style="font-size: 1.5em; color: var(--gold);">EVERYTHING ABOUT FREE FIRE 2026</p>
+            </div>
+            <div class="big-info">
+                <h2>እንኳን ደህና መጡ!</h2>
+                <p>ይህ ድረ-ገጽ ምንም አይነት መረጃ ሳይቀነስ የFree Fireን አለም ሙሉ በሙሉ የሚያሳይ ነው። አሁን ሁሉንም የገጸ-ባህሪያት፣ የመሣሪያዎች እና የካርታዎች ዝርዝር በአንድ ቦታ ማግኘት ይችላሉ።</p>
+            </div>
+        </section>
+
+        <section id="redeem" class="section">
+            <h1 style="color: var(--gold);">🎁 DAILY REDEEM CODES (2026)</h1>
+            <p>እነዚህን ኮዶች ተጠቅመው የነፃ ስጦታዎችን ይቀበሉ! (ማሳሰቢያ፡ ኮዶቹ ለተወሰነ ጊዜ ብቻ የሚያገለግሉ ናቸው)</p>
+            <div class="grid">
+                <div class="card">
+                    <h3>Free Diamonds Code</h3>
+                    <div class="redeem-box">
+                        <span class="code-text">FF2026-DIAM-GIFT</span>
+                        <button class="copy-btn" onclick="alert('Copied!')">COPY</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Legendary Gun Skin</h3>
+                    <div class="redeem-box">
+                        <span class="code-text">AK47-FIRE-SKIN-26</span>
+                        <button class="copy-btn" onclick="alert('Copied!')">COPY</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Magic Cube Fragment</h3>
+                    <div class="redeem-box">
+                        <span class="code-text">FF-CUBE-FREE-2026</span>
+                        <button class="copy-btn" onclick="alert('Copied!')">COPY</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+       </section>
+
+        <section id="guns" class="section">
+            <h1 style="color: var(--neon-green);">FULL GUNS DICTIONARY</h1>
+            
+            <h2 class="gun-type-title">1. ASSAULT RIFLES (AR) - ለመካከለኛና ለረጅም ርቀት</h2>
+            <div class="grid">
+                <div class="card"><img src="AKIIO.png"  width="300PX" class="display-img"><h3>AK-47</h3><p>ከፍተኛ ጉዳት (Damage) አለው ግን ተኩሱ ይበታተናል። ከፍተኛ ጉዳት በማድረስ የሚታወቅ ግን ለመቆጣጠር አስቸጋሪ የሆነ መሣሪያ ነው።
+
+ጥንካሬ: ጠላትን በጥቂት ጥይቶች ብቻ መጣል ይችላል። በተለይ ለ "Headshot" ጎበዝ ለሆኑ ተጫዋቾች ተመራጭ ነው።
+
+ደካማ ጎን: በጣም ይነቀንቃል (High Recoil)፤ ስለዚህ ጥይቱ እንዳይበታተንብህ ተቆጣጥረህ መተኮስ አለብህ።</p></div>
+                <div class="card"><img src="SCAT.png"  width="300PX" class="display-img"><h3>SCAR</h3><p>በጣም የተረጋጋና ለጀማሪዎች ተስማሚ የሆነ መሣሪያ። በፍጥነት በመተኮስ (Rate of Fire) የታወቀ መሣሪያ ነው።
+
+ጥንካሬ: በጣም ፈጣን ነው፤ እንዲሁም የተለያዩ ተጨማሪ ዕቃዎችን (Muzzle, Foregrip, Stock) ስለሚቀበል አቅሙን በቀላሉ ማሳደግ ይቻላል።
+
+ደካማ ጎን: ያለ ጥሩ "Skin" ወይም አባሪዎች (Attachments) ርቀት ላይ ያለው አቅሙ ደካማ ሊሆን ይችላል።</p></div>
+                <div class="card"><img src="JJU.png"  width="300PX" class="display-img"><h3>M4A1</h3><p>በጣም ረጅም ርቀት የሚተኩስና አስተማማኝ AR። ይህ መሣሪያ በጣም ሚዛናዊ እና ለመጠቀም ቀላል ነው።
+
+ጥንካሬ: በጣም ዝቅተኛ የሆነ መንቀጥቀጥ (Low Recoil) ስላለው ዒላማን ለመምታት አይቸግርም። "Chip" በመጨመር ወደ M4A1-III ካሳደግከው በጨዋታው ውስጥ ካሉ ምርጥ መሣሪያዎች አንዱ ይሆናል።
+
+ደካማ ጎን: ያለ ቺፕ (Chip) ጉዳቱ (Damage) መካከለኛ ነው።</p></div>
+                <div class="card"><img src="2GI.png"  width="300PX"class="display-img"><h3>GROZA</h3><p>በኤርድሮፕ ብቻ የሚገኝ፣ የሁሉም AR ንጉሥ። ይህ መሣሪያ አብዛኛውን ጊዜ በ "Airdrop" ውስጥ ብቻ የሚገኝ እጅግ ጠንካራ መሣሪያ ነው።
+
+ጥንካሬ: የ AKን ያህል ጉዳት (Damage) እና የ SCARን ያህል ፍጥነት (Rate of Fire) በአንድ ላይ የያዘ ነው። በረጅም ርቀት ላይ በጣም ትክክለኛ (Accurate) ነው።
+
+ደካማ ጎን: ለማግኘት አስቸጋሪ መሆኑ ብቻ ነው።</p></div>
+            </div>
+            <h2 class="gun-type-title">2. SNIPER RIFLES - ለረጅም ርቀት ገዳይ</h2>
+            <div class="grid">
+                <div class="card"><img src="SSE.png" width="300PX" class="display-img"><h3>AWM</h3><p>አንድ ጥይት አንድ ሰው! በጣም ኃይለኛው Sniper።</p></div>
+                <div class="card"><img src="FF_M82B.png"  width="300PX" class="display-img"><h3>M82B (Barett)</h3><p>የ Gloo Wall ግድግዳን ሰብሮ ጠላትን መምታት ይችላል።</p></div>
+                <div class="card"><img src="LLO.png"  width="300PX" class="display-img"><h3>Kar98k</h3><p>ጥይቱ ራሱ ዒላማ የሚፈልግበት (Auto-aim) ባዮሜትሪክ ስኮፕ አለው።</p></div>
+            </div>
+            <h2 class="gun-type-title">3. SHOTGUNS - ለቅርብ ርቀት (One Tap)</h2>
+            <div class="grid">
+                <div class="card"><img src="M1887.png " class="display-img" width="300PX" height="100PX"><h3>M1887</h3><p>ባለ ሁለት ጥይት ገዳይ። በጌመሮች ዘንድ በጣም ተወዳጅ። ይህ በጨዋታው ውስጥ በጣም የታወቀው እና ከፍተኛ ጉዳት (Damage) የሚያደርሰው ሾትጋን ነው።
+
+ጥንካሬ: በአንድ ጊዜ ሁለት ጥይቶችን ብቻ ቢተኩስም፣ ሁለቱም ካረፉ ጠላትን ወዲያውኑ ይጥላሉ። ከፍተኛ የጋሻ መበሳት (Armor Penetration) አለው።
+
+ደካማ ጎን: ሁለት ጥይት ብቻ ስለሚይዝ ካሳሳቱ ለመሙላት (Reload) ጊዜ ይወስዳል፤ ያ ደግሞ ለጠላት ዕድል ይሰጣል።</p></div>
+                <div class="card"><img src="M1014.png"  width="300PX" class="display-img"><h3>M1014</h3><p>6 ጥይት የሚይዝ አውቶማቲክ ሾትጋን። ለጀማሪዎችም ሆነ ለካበቱ ተጫዋቾች ተመራጭ የሆነው ሰባት ጥይቶችን የሚይዝ ሾትጋን ነው።
+
+ጥንካሬ: በተከታታይ መተኮስ ይችላል። ጠላት ላይ ብዙ ጥይት ለማርከፍከፍ ይመቻል። አሁን ባለው አፕዴት "Evolution" ወይም "Upgrade" ተደርጎ አቅሙን መጨመር ይቻላል።
+
+ደካማ ጎን: ጥይት ለመሙላት በጣም ረጅም ጊዜ ይወስዳል።</p></div>
+                <div class="card"><img src="FF_MAG-7.png"  width="300PX" class="display-img"><h3>MAG-7</h3><p>በጣም ፈጣን የሆነ ተኩስ ያለው ሾትጋን። ይህ ሾትጋን ልክ እንደ መትረየስ በፍጥነት የመተኮስ አቅም አለው።
+
+ጥንካሬ: በጣም ፈጣን ነው እና ስምንት ጥይቶችን ይይዛል። ለመቆጣጠር (Recoil) ቀላል ስለሆነ ለጀማሪዎች ይመከራል።
+
+ደካማ ጎን: ከሌሎቹ ሾትጋኖች አንጻር በአንድ ጥይት የሚያደርሰው ጉዳት (Damage) ዝቅተኛ ነው።</p></div>
+            </div>
+            <h2 class="gun-type-title">4. SMG - ለቅርብና ለፈጣን ውጊያ</h2>
+            <div class="grid">
+                <div class="card"><img src="MP40.png " width="300PX"class="display-img"><h3>MP40</h3><p>በጣም ፈጣኑ (Rate of Fire) መሣሪያ።</p></div>
+                <div class="card"><img src="FF_UMP.png" class="display-img"><h3>UMP</h3><p>Armor የመስበር አቅሙ ከፍተኛ የሆነ ምርጥ SMG።</p></div>
+                <div class="card"><img src="FF_Vector.png"  width="300PX" class="display-img"><h3>Vector (Akimbo)</h3><p>ሁለት መሣሪያ በአንድ ጊዜ መያዝ ይቻላል።</p></div>
+            </div>
+            <h2 class="gun-type-titel"> 5,ለረጅም ርቀት (Long Shot) </h2>
+            <div class="grid">
+            <div class="card"><img src="WOOD.png" width="300PX" class="display-img"><h3>Woodpeker</h3><p>1. Woodpecker (The Armor Piercer)
+ይህ መሣሪያ በአሁኑ ሰዓት በብዙ ተጫዋቾች ዘንድ ቁጥር አንድ ተመራጭ ነው።
+
+ዋና ልዩነቱ: ከፍተኛው የጋሻ መበሳት አቅም (Armor Penetration) ያለው መሣሪያ ነው። ጠላት የፈለገውን ያህል ጠንካራ ቬስት (Vest Level 4) ቢለብስ እንኳ ዉድፔከር በቀላሉ ሰብሮ ይገባል።
+
+ትክክለኛነት (Accuracy): በጣም ከፍተኛ ነው። ጥይቱ አይበታተንም።
+
+ድምፅ: ትንሽ ረበሽ ያለና ጠንካራ ድምፅ አለው።</p></div>
+                <div class="card"><img src="SVD.png"  width="300PX" class="display-img"><h3>SVD</h3><p>ኤስ.ቪ.ዲ አብዛኛውን ጊዜ በ "Airdrop" ወይም በልዩ ቦታዎች ብቻ የሚገኝ ብርቅዬ መሣሪያ ነው።
+
+ዋና ልዩነቱ: ከፍተኛ ጉዳት (Damage) የማድረስ አቅም አለው። በተለይ በሰውነት (Body shot) ላይ ሲተኮስ ከዉድፔከር በላይ ጉዳት ያደርሳል።
+
+ርቀት (Range): በጣም ረጅም ርቀት ይጓዛል።
+
+ድክመት: ለማግኘት አስቸጋሪ መሆኑ እና ጥይት በፍጥነት አለመተኮሱ ነው።</p></div>
+                <div class="card"><img src="AC.png"  width="300PX" class="display-img"><h3>Ac80</h3><p>ይህ መሣሪያ ልዩ የሆነ የጥቃት ስልት አለው።
+
+ዋና ልዩነቱ: በተከታታይ ሁለት ጥይት ጠላት ላይ ካረፍክ፣ ሁለተኛው ጥይት እጅግ ከፍተኛ (Extra) ጉዳት ያደርሳል። ለምሳሌ የመጀመሪያው ጥይት 50 ቢመታ፣ ሁለተኛው 100+ ሊመታ ይችላል።
+
+ጥቅሙ: ጠላትን በሁለት ተከታታይ ጥይት ብቻ ለመጣል በጣም ይመቻል።
+
+ድክመት: በአንድ ጥይት ብቻ የሚሰጠው ጉዳት ከዉድፔከር ሊያንስ ይችላል።</p></div>
+            
+            </div>
+        </section>
+<section id="contact" class="section">
+    <h1 style="color: var(--gold); text-align: center;">📩 ያግኙን (CONTACT US)</h1>
+    <p style="text-align: center;">ጥያቄ ወይም አስተያየት ካለዎት እዚህ ይላኩልን።</p>
+    
+    <form action="https://formspree.io/f/johannesgetaneh2@gmail.com" method="POST">
+        <div class="contact-container">
+            <input type="text" name="full_name" placeholder="ሙሉ ስም" required>
+            <input type="email" name="email" placeholder="ኢሜይል" required>
+            <textarea name="message" rows="5" placeholder="መልእክትዎን እዚህ ይጻፉ..." required></textarea>
+            
+            <button type="submit" class="contact-btn">መልእክት ላክ</button>
+        </div>
+    </form>
+</section>
+        <section id="chars" class="section">
+            <h1 style="color: var(--neon-green);">ALL FREE FIRE CHARACTERS</h1>
+            <div class="grid">
+                <div class="card"> <img src="maxim.png" class="display-img"><span class="badge">Passive</span><h3>Maxim</h3><p>እንጉዳይ እና መድኃኒት በፍጥነት ይበላል።</p></div>
+                <div class="card"> <img src="tatus.png" class="display-img"><span class="badge">Active</span><h3>Tatsuya</h3><p>በከፍተኛ ፍጥነት ወደ ፊት ይሮጣል። በጣም በፍጥነት ወደ ፊት ለመሮጥ (Dash) ይጠቅማል። በተለይ ጠላትን በቅርብ ለመግጠም (Rush) ምርጥ ነው።</p></div>
+                <div class="card"> <img src="hayato.png" class="display-img"><span class="badge">Passive</span><h3>Hayato</h3><p>የጠላትን Vest የመስበር አቅም ይጨምራል። የእጅህ (HP) እየቀነሰ ሲሄድ የጠላትን ጋሻ (Vest) የመበሳት አቅምህ ይጨምራል።</p></div>
+                <div class="card"> <img src="killy.png" class="display-img"><span class="badge">Passive</span><h3>Kelly</h3><p>የመሮጥ ፍጥነትን ትጨምራለች። የመሮጫ ፍጥነትህን በ6% ይጨምራል። ሁልጊዜ መኖር ያለባት ገጸ-ባህሪ ናት።</p></div>
+                <div class="card"> <img src="dj.png" class="display-img"><span class="badge">Active</span><h3>Alok</h3><p>በዙሪያው የጤና (HP) ክበብ ይፈጥራል። ፍጥነትን በ15% ይጨምራል እንዲሁም በየሰከንዱ 5 HP ይሰጣል።</p></div>
+                <div class="card"> <img src="cr7.png" class="display-img"><span class="badge">Active</span><h3>Chrono</h3><p>የኃይል ጋሻ (Shield) ይፈጥራል።</p></div>
+                <div class="card"> <img src="k.png" class="display-img" ><span class="badge">Active</span><h3>K (Captain Booyah)</h3><p>EPን በፍጥነት ወደ HP ይቀይራል።</p></div>
+                <div class="card"> <img src="sky.png" class="display-img" ><span class="badge">Active</span><h3>Skyler</h3><p>Gloo Wall ይሰብራል፣ HP ይመልሳል።</p></div>
+                <div class="card"> <img src="whuk.png" class="display-img"><span class="badge">Active</span><h3>Wukong</h3><p>ወደ ቁጥቋጦነት ይቀየራል። ጠላቶች አንተን በቀላሉ እንዳያዩህና እንዳይተኩሱብህ ይረዳል። ጠላት በገደልክ ቁጥር ችሎታው እንደገና ይዘጋጃል።</p></div>
+                <div class="card"> <img src="demtri.png" class="display-img"><span class="badge">Active</span><h3>Dimitri</h3><p>የጤና ክበብ ይፈጥራል። ትልቁ ጥቅሙ የወደቁ ጓደኞችህ ወይም አንተ ራስህ በራስህ እንድትነሱ (Self-recover) ማድረጉ ነው።</p></div>
+                <div class="card"> <img src="sti.png" class="display-img"><span class="badge">Active</span><h3>Steffie</h3><p>የፈንጂ ጉዳትን የሚከላከል ክበብ ትፈጥራለች።</p></div>
+                <div class="card"> <img src="xay.png" class="display-img"><span class="badge">Active</span><h3>Xayne</h3><p>ለጊዜው ከፍተኛ HP ትጨምራለች።</p></div>
+                <div class="card"> <img src="soni.png" class="display-img"><span class="badge">Active</span><h3>Sonia</h3><p>በጠላት ስትመታ ወዲያው አትሞትም፤ ለ3 ሰከንድ የሚቆይ ተጨማሪ ጋሻ (Shield) ይሰጥሃል። በዚያ ጊዜ ውስጥ ጠላትን ከገደልክ በህይወት ትተርፋለህ።</p></div>
+                <div class="card"> <img src="orio.png" class="display-img"><span class="badge">Active</span><h3>Orion</h3><p>ለተወሰነ ሰከንድ ምንም አይነት ጉዳት (Damage) እንዳይደርስብህ ይከላከላል፤ እንዲሁም በአቅራቢያህ ካሉ ጠላቶች ጤና (HP) ይቀንሳል።</p></div>
+                <div class="card"> <img src="sant.png" class="display-img"><span class="badge">Active</span><h3>Santino</h3><p>የራሱን ጥላ (Mannequin) ፈጥሮ ቦታ ይቀይራል።</p></div>
+                <div class="card"> <img src="iri.png" class="display-img"><span class="badge">Active</span><h3>Iris</h3><p>በ Gloo Wall ውስጥ አልፎ ለመተኮስ ትረዳለች።</p></div>
+                <div class="card"> <img src="honer.png" class="display-img"><span class="badge">Active</span><h3>Homer</h3><p>ጠላትን የሚፈልግ ድሮን ይልካል።</p></div>
+                <div class="card"> <img src="moco.png" class="display-img"><span class="badge">Passive</span><h3>Moco</h3><p>የተመታን ጠላት በካርታው ላይ ታሳያለች።</p></div>
+                <div class="card"> <img src="paloma.png" class="display-img"><span class="badge">Passive</span><h3>Paloma</h3><p>ተጨማሪ ጥይቶችን በከረጢት ውስጥ ትይዛለች።</p></div>
+                <div class="card"> <img src="andr.png" class="display-img"><span class="badge">Passive</span><h3>Andrew</h3><p>የመከላከያ ልብስ (Vest) እንዳይሰበር ይከላከላል።</p></div>
+                <div class="card"> <img src="raf.png" class="display-img"><span class="badge">Passive</span><h3>Rafael</h3><p>የሲላንሰር (Silencer) ውጤት ይሰጣል።</p></div>
+                <div class="card"> <img src="jota.png" class="display-img"><span class="badge">Passive</span><h3>Jota</h3><p>ጠላትን ስትመታ ጤና (HP) ታገኛለህ፤ ጠላትን ስትጥል ደግሞ 20% HP ወዲያውኑ ይሞላልሃል።</p></div>
+                <div class="card"> <img src="luq.png" class="display-img"><span class="badge">Passive</span><h3>Luqueta</h3><p>ከፍተኛ HPዎን ይጨምራል።</p></div>
+                <div class="card"> <img src="moco.png" class="display-img"><span class="badge">Passive</span><h3>Maro</h3><p>ከርቀት ሲተኩሱ ጉዳቱ ይጨምራል።</p></div>
+                <div class="card"> <img src="d-bee.png" class="display-img"><span class="badge">Passive</span><h3>D-Bee</h3><p>እየተንቀሳቀሱ ሲተኩሱ ትክክለኛነት ይጨምራል።</p></div>
+                <div class="card"> <img src="otho.png" class="display-img"><span class="badge">Passive</span><h3>Otho</h3><p>አንድ ጠላት ሲወድቅ ጓደኞቹን ያጋልጣል።</p></div>
+                <div class="card"> <img src="ti.png" class="display-img"><span class="badge">Passive</span><h3>Thiva</h3><p>ጓደኞችን በፍጥነት ለማንሳት ይረዳል።</p></div>
+                <div class="card"> <img src="nai.png" class="display-img"><span class="badge">Passive</span><h3>Nairi</h3><p>Gloo Wall በፍጥነት እንዲታደስ ያደርጋል።</p></div>
+                <div class="card"> <img src="kenta.png" class="display-img"><span class="badge">Passive</span><h3>Kenta</h3><p>ከፊት ለፊት የሚመጣ ተኩስ የሚከላከል ጋሻ አለው።</p></div>
+                <div class="card"> <img src="luna.png" class="display-img"><span class="badge">Passive</span><h3>Luna</h3><p>የተኩስ ፍጥነትን ትጨምራለች።</p></div>
+                <div class="card"> <img src="ALVANO.png" class="display-img"><span class="badge">Passive</span><h3>Alvaro</h3><p>የፈንጂዎችን ጉዳት ይጨምራል።</p></div>
+                <div class="card"> <img src="SHI.png" class="display-img"><span class="badge">Passive</span><h3>Shirou</h3><p>የመታዎትን ጠላት ምልክት ያደርጋል።</p></div>
+            </div>
+        </section>
+
+        <section id="pets" class="section">
+            <h1 style="color: var(--neon-green);">PETS</h1>
+            <div class="grid">
+                <div class="card"> <img src="MR.2.png" class="display-img"><h3>Mr. Waggor</h3><p>Gloo Wall ሰሪ፦ ግድግዳ ከሌለህ በየ100 ሰከንዱ አዲስ ግድግዳ ይሰጥሃል።</p></div>
+                 <div class="card"><img src="PANDA.png" class="display-img"><h3>Detective Panda</h3><p>HP ይመልሳል፦ ጠላት በገደልክ ቁጥር 10 HP በነፃ ይሰጥሃል።</p></div>
+                  <div class="card"><img src="FAL.png" class="display-img"><h3>Falco</h3><p>ፈጣን መውረጃ፦ ከፓራሹት የመውረጃ ፍጥነትን በከፍተኛ ሁኔታ ይጨምራል።</p></div>
+                   <div class="card"><img src="BEASTION.png" class="display-img"><h3>Beaston</h3><p>ርቆ መወርወር፦ ቦምብ፣ ግድግዳ እና ፍላሽ ባንግ እጅግ ርቀህ እንድትወረውር ይረዳሃል።</p></div>
+                    <div class="card"><img src="OTT.png" class="display-img"><h3>Ottero</h3><p>EP ሰጪ፦ መድኃኒት (Medkit) ስትጠቀም 65% የሚሆነውን ወደ EP ይቀይርልሃል።</p></div>
+                     <div class="card"><img src="DREKI.png" class="display-img"><h3>Dreki</h3><p>ጠላት ፈላጊ፦ በ30 ሜትር ክልል ውስጥ መድኃኒት የሚወስዱ ጠላቶችን ያሳያል።</p></div>
+                      <div class="card"><img src="FLASH.png" class="display-img"><h3>Flash</h3><p>የጀርባ መከላከያ፦ ከጀርባህ የሚመጣን የጥይት እና የቢላ ጉዳት ይቀንሳል።</p></div>
+                       <div class="card"><img src="ZASLY.png" class="display-img"><h3>Zasil</h3><p>ተጨማሪ ዕድል፦ መድኃኒት ወይም ግድግዳ ስትጠቀም በነፃ ሌላ የማግኘት ዕድል ይሰጣል።</p></div>
+                        <div class="card"><img src="FINNY.png" class="display-img"><h3>Finn</h3><p>የፍጥነት ረዳት፦ በአቅራቢያህ ያለ ተጫዋች ሲወድቅ የሩጫ ፍጥነት ይጨምራል።</p></div>
+                         <div class="card"><img src="HOOT.png" class="display-img"><h3>Hoot</h3><p>መረጃ ሰጪ፦ የጠላትን መረጃ የሚያሳዩ ስኪሎች (እንደ Moco) ረዘም ላለ ጊዜ እንዲቆዩ ያደርጋል።</p></div>
+                          <div class="card"><img src="KACTUS.png" class="display-img"><h3>Kactus</h3><p>EP ማመንጫ፦ ለ10 ሰከንድ ሳይንቀሳቀሱ ሲቆሙ በየሰከንዱ EP ይሰጣል።</p></div>
+                           <div class="card"><img src="MOONY.png" class="display-img"><h3>Moony</h3><p>መከላከያ፦ መድኃኒት ወይም ሪፔር ኪት ስትጠቀም የሚመጣብህን ጉዳት ይቀንሳል።</p></div>
+                            <div class="card"><img src="DR.BEA.png" class="display-img"><h3>Dr. Beanie</h3><p>ፈጣን እንቅስቃሴ፦ ቁጭ ብለህ (Crouching) የምታደርገውን የሩጫ ፍጥነት ይጨምራል።</p></div>
+                             <div class="card"><img src="SENSEL TIG.png" class="display-img"><h3>Sensei Tig</h3><p>ምልክት ማጥፊያ፦ ጠላቶች በአንተ ላይ ያደረጉትን የክትትል ምልክት ጊዜ ያሳጥራል።</p></div>
+                              <div class="card"><img src="AGENT.png" class="display-img"><h3>Agent Hop</h3><p>EP ሰጪ፦ የሴፍ ዞን (Safe Zone) በጠበበ ቁጥር EP በነፃ ይሰጥሃል።</p></div>
+                               <div class="card"><img src="ROBO.png" class="display-img"><h3>Robo</h3><p>ግድግዳ መከላከያ፦ በምትተክለው ግድግዳ (Gloo Wall) ላይ ተጨማሪ የጥንካሬ ጋሻ ይጨምራል።</p></div>
+                                <div class="card"><img src="SPIRIT.png" class="display-img"><h3>Spirit Fox</h3><p>HP ሰጪ፦ መድኃኒት (Medkit) ስትጠቀም ተጨማሪ 10 HP ጨምሮ ይሰጥሃል።</p></div>
+                                 <div class="card"><img src="SHIBA.png" class="display-img"><h3>Shiba</h3><p>እንጉዳይ ፈላጊ፦ በካርታው ላይ ያሉ እንጉዳዮችን (Mushrooms) ምልክት ያሳያል።</p></div>
+                                  <div class="card"><img src="NIGHT.png" class="display-img"><h3>Night Panther</h3><p>ከረጢት ሰፊ፦ በከረጢትህ (Inventory) ውስጥ ተጨማሪ ዕቃ እንድትይዝ ቦታ ይጨምራል።</p></div>
+                                     <div class="card"><img src="ARVON.png" class="display-img"><h3>Arvon</h3><p>ድሮን ሰሪ፦ በአቅራቢያህ ጠላት መኖሩን የሚያሳይ ድሮን እንዲኖርህ ያደርጋል።</p></div>
+                                      <div class="card"><img src="FANG.png" class="display-img"><h3>Fang</h3><p>EP/HP ሰጪ፦ የቡድን ጓደኛህ ሲወድቅ EP ወይም HP ይሰጥሃል።</p></div>
+                                       <div class="card"><img src="YETI.png" class="display-img"><h3>Yeti</h3><p>ፈንጂ መከላከያ፦ የቦምብ (Grenade) ጉዳትን በየጊዜው ይቀንሳል።</p></div>
+                                  
+            </div>
+        </section>
+
+        <section id="maps" class="section">
+            <h1 style="color: var(--neon-green);">5 STRATEGIC MAPS</h1>
+            <div class="grid">
+                <div class="card"> <img src="BR.webp" class="display-img"><h3>1. Bermuda</h3><p>ይህ የFree Fire የመጀመሪያው እና የጌሙ መታወቂያ የሆነው ካርታ ነው። በሞቃታማ የፓስፊክ ደሴት አምሳል የተሰራ ነው።
+
+መልክዓ ምድር፦ ለምለም ሳር፣ ብዙ ዛፎች፣ ትናንሽ ከተሞች እና ወንዞች ያሉበት ነው።
+
+ቁልፍ ቦታዎች (Hot Drops): * Peak: በደሴቱ መሃል የሚገኝ ከፍተኛ ቦታ ሲሆን፣ ብዙ ተጫዋቾች የሚወርዱበት የውጊያ ቀጠና ነው።
+
+Clock Tower: ትልቅ ግንብ ያለው እና ለውጊያ አመቺ የሆኑ ቤቶች ያሉበት ቦታ።
+
+Factory: በጣሪያው ላይ በሚደረግ የጡጫ ውጊያ (Fist Fight) የታወቀ ነው።
+
+ስትራቴጂ፦ ለጀማሪዎች በጣም አመቺ ነው። ብዙ መደበቂያ ቤቶች ስላሉ "Camping" ለማድረግም ይመቻል::</p></div>
+                <div class="card"> <img src="PUGRA.webp" class="display-img"><h3>2.Purgatory</h3><p>ይህ ካርታ ከበርሙዳ ይልቅ በጣም ሰፊ እና በተራራማ ቦታዎች የተከበበ ነው።
+
+መልክዓ ምድር፦ ትልልቅ ሸለቆዎች፣ ጥልቅ ወንዞች እና ረጅም የዚፕ-ላይን (Zip-line) መስመሮች አሉት። ካርታው በሦስት ትላልቅ ደሴቶች የተከፈለ ነው።
+
+ቁልፍ ቦታዎች: * Brasilia: የካርታው ልብ የሆነችና እጅግ ብዙ ቤቶችና ዘረፋ (Loot) የሚገኝባት ከተማ።
+
+Forge & Lumber Mills: ለኢንዱስትሪ አገልግሎት የሚውሉ ትልልቅ መጋዘኖች ያሉባቸው።
+
+ስትራቴጂ፦ ካርታው ሰፊ ስለሆነ Sniper ለመጠቀም ምርጥ ነው። ዞኑ (Safe Zone) ሲመጣ በፍጥነት ለመንቀሳቀስ መኪና ወይም ዚፕ-ላይን የግድ ያስፈልጋል።</p></div>
+                <div class="card"> <img src="KALARI.webp" class="display-img"><h3>3. Kalahari</h3><p>ይህ ካርታ በበረሃ የተሸፈነ እና እፅዋት የሌሉበት ደረቅ ቦታ ነው።
+
+መልክዓ ምድር፦ አሸዋማ ኮረብታዎች፣ የፈረሱ ህንጻዎች እና ጥንታዊ ፍርስራሾች አሉት። በጣም የሚገርመው ነገር መሬት ላይ የወደቀ ትልቅ የባህር ሰርጓጅ መርከብ (Submarine) እና የአፅም ፍርስራሾች መኖራቸው ነው።
+
+ቁልፍ ቦታዎች: * Refinery: የካርታው ከፍተኛ ቦታ ሲሆን እጅግ አደገኛ ውጊያ ይካሄድበታል።
+
+The Submarine: በተራራ መሃል የተሰቀለ መርከብ ሲሆን ለዘረፋ በጣም ተመራጭ ነው።
+
+ስትራቴጂ፦ መደበቂያ ዛፎች ስለሌሉ Gloo Wall በጣም ወሳኝ ነው። እያንዳንዱ ተራራ ላይ ጠላት ሊኖር ስለሚችል ሁሌም ወደ ላይ ማየት ያስፈልጋል።</p></div>
+                <div class="card"> <img src="ALPEN.webp" class="display-img"><h3>4. Alpine </h3><p>በበረዶ የተሸፈኑ ተራራዎች እና እጅግ ዘመናዊ የሆኑ የጦር ሰፈሮች ያሉበት ካርታ ነው።
+
+መልክዓ ምድር፦ በረዶ፣ የፓይን ዛፎች (Pine trees) እና የባህር ዳርቻዎች አሉት። በምስል (Graphics) ረገድ በጣም ውብ ከሆኑ ካርታዎች አንዱ ነው።
+
+ቁልፍ ቦታዎች: * Snowfall: ሁሌም በበረዶ የተሸፈነች እና የሚያማምሩ የጃፓን ስታይል ቤቶች ያሉባት ከተማ።
+
+Railroad: ረጅም የባቡር ሀዲድ እና ባቡሮች ያሉበት የውጊያ ቦታ።
+
+ስትራቴጂ፦ ቦታው የተከፋፈለ ስለሆነ በቡድን (Squad) ሆኖ ለመጫወት በጣም ይመቻል።</p></div>
+                <div class="card"> <img src="Nexterra.jpeg" width="250PX " height="250PX" class="display-img"><h3>5. Nexterra </h3><p>ይህ ካርታ የወደፊቱን ዓለም (Future Technology) የሚያሳይ እና በሳይንስ የታጀበ ነው።
+
+መልክዓ ምድር፦ ላቦራቶሪዎች፣ የቴክኖሎጂ ሙዚየሞች እና እጅግ ዘመናዊ ከተሞች አሉት።
+
+ልዩ ባህሪ: * Zero Gravity Zone: ስበት የሌለባቸው ቦታዎች ስላሉ ተጫዋቾች ወደ ላይ እየበረሩ መተኮስ ይችላሉ።
+
+Magic Portals: ተጫዋቾችን ከአንድ ቦታ ወደ ሌላ ቦታ በፍጥነት የሚያመላልሱ ፖርታሎች አሉት።
+
+ቁልፍ ቦታዎች: Museum እና Grav Labs።
+
+ስትራቴጂ፦ ፖርታሎችን እና ስበት የሌላቸውን ቦታዎች በመጠቀም ጠላትን ግራ ማጋባት ይቻላል።</p></div>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <h1 style="color: var(--neon-green);">ABOUT GARENA</h1>
+            <div class="big-info" >
+                <p>
+                    📅 የFree Fire አጀማመር (2017)
+                    Free Fire የተፈጠረው በሊትዌኒያ በሚገኘው 111dots Studio በተባለ የጌም ስቱዲዮ ነው። በኋላም በሲንጋፖሩ Garena (ጋሬና) ኩባንያ አማካኝነት ለዓለም ተሰራጨ።
+                    
+                    የመጀመሪያው ቤታ (Beta) ስሪት፦ መስከረም 30, 2017 ተለቀቀ።
+
+                    ኦፊሴላዊ ልደት፦ ታኅሣሥ 4, 2017 (December 4, 2017) በዓለም ዙሪያ በይፋ ተለቀቀ።<BR>
+
+🚀 ለምን በፍጥነት ታዋቂ ሊሆንቻለ?
+በወቅቱ እንደ PUBG ያሉ የBattle Royale ጌሞች ቢኖሩም፣ Free Fireን ለየት ያደረጉት ሦስት ዋና ምክንያቶች ነበሩ፦
+
+ዝቅተኛ ስፔሲፊኬሽን (Low Specs): 1GB RAM ባላቸው ደካማ ስልኮች ላይ እንኳን ያለምንም መቆራረጥ መሥራቱ።
+
+ፈጣን ጨዋታ (Fast Gameplay): 50 ተጫዋቾች ብቻ በ10 ደቂቃ ውስጥ የሚጨርሱት ውጊያ መሆኑ።
+
+ልዩ ገጸ-ባህሪያት (Characters): እያንዳንዱ ገጸ-ባህሪ የራሱ የሆነ ልዩ ችሎታ (Skill) ያለው መሆኑ።<BR>
+
+📈 ትልልቅ እድገቶችና ስኬቶች
+2018: በዓለም ላይ በብዛት በወረደው ጌም ዝርዝር ውስጥ 4ኛ ደረጃን ያዘ።
+
+2019: በዓለም ላይ ቁጥር 1 በብዛት የወረደ ሞባይል ጌም ሆነ።
+
+2020: በየቀኑ ከ100 ሚሊዮን በላይ ንቁ ተጫዋቾች (Daily Active Users) ማግኘት ቻለ።
+
+2021: በGoogle Play Store ብቻ ከ1 ቢሊዮን በላይ ተጠቃሚዎች በማውረድ "Guinness World Record" መያዝ ቻለ።
+
+🤝 ትልልቅ ትብብሮች (Collaborations)
+Free Fire ታዋቂነቱን ለማስቀጠል ከዓለም ታዋቂ ሰዎችና ድርጅቶች ጋር ሰርቷል፦<BR>
+
+    Cristiano Ronaldo (CR7): እንደ "Chrono" ገጸ-ባህሪ ወደ ጌሙ ገብቷል።
+    
+    DJ Alok: በጌሙ ውስጥ በጣም ተወዳጅ የሆነው ገጸ-ባህሪ ነው።
+    
+BTS: በዓለም ታዋቂ ከሆነው የK-pop ባንድ ጋር ትልቅ ዝግጅት አድርገዋል።
+
+Money Heist & Spider-Man: ከተለያዩ ፊልሞችና ድራማዎች ጋርም ሰርተዋል።
+
+💎 የጌሙ ዓለም (Lore)
+በታሪኩ መሠረት፣ 50 ተጫዋቾች ወደ "Bermuda" ደሴት የሚወሰዱት በግዳጅ ነው። "FF" የተባለው ሚስጥራዊ ድርጅት በሰዎች ላይ ሙከራ በማድረግ በጣም ጠንካራውን ተዋጊ ለመፈለግ ይህንን ውጊያ ያዘጋጃል። ለዚህም ነው ገጸ-ባህሪያቱ የተለያዩ ኃይሎች ያሏቸው።
+
+🛡️ አሁን ያለው ደረጃ (2026)
+አሁን ላይ Free Fire MAX በመምጣቱ የጌሙ ምስል (Graphics) እጅግ ዘመናዊ ሆኗል። በኢ-ስፖርት (E-sports) ረገድም በዓለም ላይ ከፍተኛ ሽልማት የሚያሰጡ ውድድሮችን (እንደ FFWS) ያዘጋጃል።
+<img src="GARENA.webp" class="display-img">
+
+</p>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+    function handleLogin() {
+        // 1. መረጃዎቹን ከቦታቸው እናነባለን
+        var user = document.getElementById('username').value;
+        var pass = document.getElementById('password').value;
+
+        // 2. ትክክለኛውን መረጃ እዚህ ጋር ወስን (ለምሳሌ AsylumJimmy እና 1234)
+        var correctUser = "JOHANNES";
+        var correctPass = "GSMYEK";
+
+        // 3. ሁለቱም ትክክል ከሆኑ ብቻ ይከፈታል
+        if(user === correctUser && pass === correctPass) {
+            document.getElementById('login-overlay').style.display = 'none';
+            document.getElementById('news-bar').style.display = 'block';
+            document.getElementById('main-nav').style.display = 'flex';
+            document.getElementById('main-content').style.display = 'block';
+        } else { 
+            // መረጃው ስህተት ከሆነ የሚመጣ መልእክት
+            alert("የተሳሳተ Username ወይም Password አስገብተዋል!"); 
+        }
+    }
+
+    function showSection(id) {
+        var sections = document.getElementsByClassName('section');
+        for (var i = 0; i < sections.length; i++) { sections[i].classList.remove('active-section'); }
+        document.getElementById(id).classList.add('active-section');
+        window.scrollTo(0,0);
+    }
+</script>
+</body>
+</html>
